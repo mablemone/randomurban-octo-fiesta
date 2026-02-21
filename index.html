@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>课堂随机点名</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <!-- 顶部导航 -->
+    <header class="header">
+      <h1>课堂随机点名</h1>
+      <nav class="nav-tabs">
+        <button class="tab-btn active" data-tab="rollcall">点名</button>
+        <button class="tab-btn" data-tab="class">班级管理</button>
+        <button class="tab-btn" data-tab="stats">活跃记录</button>
+      </nav>
+    </header>
+
+    <!-- 点名页面 -->
+    <main class="main-content">
+      <section id="tab-rollcall" class="tab-panel active">
+        <div class="rollcall-area">
+          <div class="name-display" id="nameDisplay">
+            <span class="current-name" id="currentName">点击开始</span>
+          </div>
+          <div class="rollcall-controls">
+            <button class="btn-primary btn-large" id="startBtn">开始随机点名</button>
+            <button class="btn-secondary btn-stop hidden" id="stopBtn">停止</button>
+            <button class="btn-undo" id="undoBtn">撤回</button>
+          </div>
+          <div class="options-row">
+            <label class="checkbox-label">
+              <input type="checkbox" id="noRepeatMode">
+              <span>本轮不重复点名</span>
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" id="weightedMode">
+              <span>点名较少学生优先</span>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- 班级管理 -->
+      <section id="tab-class" class="tab-panel">
+        <div class="class-manage">
+          <div class="add-student">
+            <input type="text" id="newStudentInput" placeholder="输入学生姓名" maxlength="10">
+            <button class="btn-primary" id="addStudentBtn">添加</button>
+          </div>
+          <div class="batch-add">
+            <textarea id="batchInput" placeholder="批量添加：每行一个，或用逗号、顿号、空格分隔" rows="3"></textarea>
+            <button class="btn-secondary" id="batchAddBtn">批量添加</button>
+          </div>
+          <div class="name-history" id="nameHistorySection">
+            <span class="history-label">添加历史</span>
+            <div class="history-tags" id="historyTags"></div>
+          </div>
+          <ul class="student-list" id="studentList"></ul>
+        </div>
+      </section>
+
+      <!-- 活跃记录 -->
+      <section id="tab-stats" class="tab-panel">
+        <div class="stats-area">
+          <button class="btn-secondary" id="resetStatsBtn">重置统计</button>
+          <ul class="stats-list" id="statsList"></ul>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
